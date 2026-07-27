@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統計学、はじめの一歩｜クッキー工場で学ぶ統計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFF4F5;
+    --paper-line:#D7E3E6;
+    --ink:#1E2A3A;
+    --ink-soft:#4B5A6B;
+    --cookie:#C68642;
+    --cookie-dark:#8B5A2B;
+    --choco:#4A2E19;
+    --amber:#F5A623;
+    --good:#2E8B57;
+    --bad:#D6484A;
+    --card:#FFFFFF;
+    --ring:#C9D6D9;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 32px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.9;
+    letter-spacing:.02em;
+  }
+  h1,h2,h3,.disp{
+    font-family:'M PLUS Rounded 1c', sans-serif;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 24px 80px;
+    text-align:center;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% -10%, #ffffff 0%, transparent 60%), var(--paper);
+    border-bottom:3px solid var(--ink);
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    letter-spacing:.24em;
+    background:var(--ink);
+    color:var(--paper);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,64px);
+    font-weight:800;
+    margin:0 0 18px;
+    line-height:1.25;
+  }
+  .hero h1 span{color:var(--cookie-dark);}
+  .hero p.lead{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:0 auto 40px;
+  }
+  .cookie-row{display:flex;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap;}
+  .cookie{
+    width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #E3A863, var(--cookie) 60%, var(--cookie-dark) 100%);
+    border:2px solid var(--choco);
+    position:relative;
+    box-shadow:0 3px 0 rgba(0,0,0,.15);
+  }
+  .cookie::before,.cookie::after{
+    content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--choco);
+  }
+  .cookie::before{top:12px;left:10px;}
+  .cookie::after{bottom:10px;right:11px;}
+  .cookie i{
+    position:absolute;width:5px;height:5px;border-radius:50%;background:var(--choco);
+    top:22px;left:24px;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  .notebook{position:relative;padding-left:34px;}
+  .notebook::before{
+    content:'';
+    position:absolute;left:6px;top:0;bottom:0;width:2px;
+    background:repeating-linear-gradient(to bottom, var(--ring) 0 8px, transparent 8px 20px);
+  }
+  .notebook .ring{
+    position:absolute;left:-2px;width:16px;height:16px;border-radius:50%;
+    border:3px solid var(--ring); background:var(--paper);
+  }
+
+  section.step{
+    margin:64px auto;
+    max-width:760px;
+    padding:0 22px;
+    scroll-margin-top:20px;
+  }
+  .step-head{
+    display:flex;align-items:baseline;gap:16px;margin-bottom:6px;
+  }
+  .step-num{
+    font-family:'Space Mono',monospace;
+    font-size:15px;color:#fff;background:var(--cookie-dark);
+    padding:4px 11px;border-radius:6px;font-weight:700;flex:none;
+  }
+  .step-title-jp{font-size:26px;font-weight:800;}
+  .step-title-kana{font-size:13px;color:var(--ink-soft);margin:0 0 22px 66px;letter-spacing:.05em;}
+
+  .card{
+    background:var(--card);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    padding:26px 26px 22px;
+    box-shadow:6px 6px 0 rgba(30,42,58,.08);
+    margin-bottom:20px;
+  }
+  .card h4{margin:0 0 10px;font-size:15px;color:var(--cookie-dark);font-family:'M PLUS Rounded 1c';}
+  .card p{margin:0 0 10px;font-size:15.5px;}
+  .card p:last-child{margin-bottom:0;}
+
+  .formula{
+    background:var(--ink);
+    color:#fff;
+    border-radius:14px;
+    padding:20px 24px;
+    text-align:center;
+    font-family:'Space Mono',monospace;
+    font-size:19px;
+    margin:18px 0;
+    letter-spacing:.03em;
+  }
+  .formula small{display:block;font-family:'Zen Kaku Gothic New';font-size:12.5px;color:#B9C4CE;margin-top:8px;letter-spacing:.05em;}
+
+  .kids-box{
+    background:#FFF6E4;
+    border:2px dashed var(--amber);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:14.5px;
+    margin:16px 0;
+  }
+  .kids-box b{color:var(--cookie-dark);}
+
+  table.datatable{
+    width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;
+  }
+  table.datatable th,table.datatable td{
+    border:1px solid var(--paper-line);
+    padding:8px 6px;text-align:center;
+    font-family:'Space Mono',monospace;
+  }
+  table.datatable th{background:var(--paper);font-family:'Zen Kaku Gothic New';font-weight:700;}
+  table.datatable td.sum{font-weight:700;background:#FFF6E4;}
+
+  svg.diagram{width:100%;height:auto;display:block;margin:10px 0;}
+
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'M PLUS Rounded 1c';font-weight:800;font-size:15px;
+    padding:8px 16px;border-radius:999px;border:2px solid currentColor;
+  }
+  .stamp.good{color:var(--good);}
+  .stamp.bad{color:var(--bad);}
+
+  /* interactive section */
+  .lab{
+    background:var(--card);border:2px solid var(--ink);border-radius:18px;
+    padding:22px 22px 26px;box-shadow:6px 6px 0 rgba(30,42,58,.08);
+  }
+  .lab-controls{display:flex;flex-direction:column;gap:16px;margin-top:12px;}
+  .lab-row{display:flex;align-items:center;gap:14px;}
+  .lab-row label{font-size:13.5px;width:150px;flex:none;color:var(--ink-soft);}
+  .lab-row input[type=range]{flex:1;accent-color:var(--cookie-dark);}
+  .lab-row output{
+    font-family:'Space Mono',monospace;width:60px;text-align:right;font-weight:700;
+  }
+  .lab-result{
+    display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;
+  }
+  .metric{
+    flex:1;min-width:130px;background:var(--paper);border-radius:12px;padding:12px 14px;text-align:center;
+  }
+  .metric .k{font-size:12px;color:var(--ink-soft);}
+  .metric .v{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;}
+
+  .summary-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  @media (max-width:520px){.summary-grid{grid-template-columns:1fr;}}
+  .summary-grid .card{margin-bottom:0;}
+
+  footer{
+    text-align:center;padding:60px 20px 80px;color:var(--ink-soft);font-size:13px;
+  }
+  .toc{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px;
+  }
+  .toc a{
+    font-size:13px;color:var(--ink);text-decoration:none;
+    border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;
+    font-family:'Space Mono',monospace;
+    transition:.15s;
+  }
+  .toc a:hover{background:var(--ink);color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="eyebrow">クッキー工場 統計勉強会</span>
+  <h1>統計学、<span>はじめの一歩</span></h1>
+  <p class="lead">平均値・偏差・分散・標準偏差・正規分布・工程能力指数まで。<br>クッキーの重さをはかりながら、小学生にもわかるように学びます。</p>
+  <div class="cookie-row">
+    <div class="cookie"><i></i></div>
+    <div class="cookie"><i></i></div>
+    <div class="cookie"><i></i></div>
+    <div class="cookie"><i></i></div>
+    <div class="cookie"><i></i></div>
+  </div>
+  <nav class="toc">
+    <a href="#s1">01 平均値</a>
+    <a href="#s2">02 偏差</a>
+    <a href="#s3">03 偏差平方和</a>
+    <a href="#s4">04 分散</a>
+    <a href="#s5">05 標準偏差</a>
+    <a href="#s6">06 正規分布</a>
+    <a href="#s7">07 工程能力指数</a>
+  </nav>
+</div>
+
+<div class="notebook">
+<!-- ===================== 01 平均値 ===================== -->
+<section class="step" id="s1">
+  <div class="step-head"><span class="step-num">01</span><span class="step-title-jp">平均値</span></div>
+  <p class="step-title-kana">へいきんち — みんなの重さを「ならす」</p>
+
+  <div class="card">
+    <h4>お話：クッキー工場</h4>
+    <p>クッキー工場で、5枚のクッキーの重さをはかりました。結果はこうです。</p>
+    <table class="datatable">
+      <tr><th>クッキー</th><td>①</td><td>②</td><td>③</td><td>④</td><td>⑤</td><td class="sum">合計</td></tr>
+      <tr><th>重さ(g)</th><td>48</td><td>52</td><td>50</td><td>47</td><td>53</td><td class="sum">250</td></tr>
+    </table>
+    <p>クッキーによって重かったり軽かったりバラバラです。「だいたい何gなの？」を1つの数で表したいとき使うのが<b>平均値</b>です。</p>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>もし重いクッキーと軽いクッキーを、粘土みたいにこねて全部同じ重さに「ならした」ら、1枚あたり何gになるか——それが平均値だよ。コップのお水を、多いコップから少ないコップへ移して、みんな同じ高さにする感じ！
+  </div>
+
+  <div class="formula">
+    平均値 = 合計 ÷ 個数
+    <small>250g ÷ 5枚 = 50g</small>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 130">
+    <line x1="40" y1="100" x2="460" y2="100" stroke="#1E2A3A" stroke-width="2"/>
+    <g font-family="Space Mono" font-size="11" fill="#4B5A6B" text-anchor="middle">
+      <text x="130" y="118">44</text><text x="170" y="118">46</text><text x="210" y="118">48</text>
+      <text x="250" y="118">50</text><text x="290" y="118">52</text><text x="330" y="118">54</text><text x="370" y="118">56</text>
+    </g>
+    <line x1="250" y1="20" x2="250" y2="100" stroke="#D6484A" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="250" y="16" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="13" fill="#D6484A" font-weight="700">平均 50g</text>
+    <!-- cookies at 47,48,50,52,53 -->
+    <g>
+      <circle cx="190" cy="70" r="13" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+      <circle cx="210" cy="70" r="13" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+      <circle cx="250" cy="70" r="13" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+      <circle cx="290" cy="70" r="13" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+      <circle cx="310" cy="70" r="13" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    </g>
+    <g font-family="Space Mono" font-size="10" fill="#1E2A3A" text-anchor="middle">
+      <text x="190" y="55">47</text><text x="210" y="55">48</text><text x="250" y="55">50</text>
+      <text x="290" y="55">52</text><text x="310" y="55">53</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ===================== 02 偏差 ===================== -->
+<section class="step" id="s2">
+  <div class="step-head"><span class="step-num">02</span><span class="step-title-jp">偏差</span></div>
+  <p class="step-title-kana">へんさ — 平均から、どれだけ離れている？</p>
+
+  <div class="card">
+    <p>それぞれのクッキーが、平均（50g）より重いのか軽いのか、その「差」を<b>偏差</b>と呼びます。</p>
+    <div class="formula">偏差 = その値 − 平均値</div>
+    <table class="datatable">
+      <tr><th>クッキー</th><td>①</td><td>②</td><td>③</td><td>④</td><td>⑤</td><td class="sum">合計</td></tr>
+      <tr><th>重さ(g)</th><td>48</td><td>52</td><td>50</td><td>47</td><td>53</td><td class="sum">250</td></tr>
+      <tr><th>偏差</th><td>-2</td><td>+2</td><td>0</td><td>-3</td><td>+3</td><td class="sum">0</td></tr>
+    </table>
+  </div>
+
+  <div class="kids-box">
+    <b>おもしろい発見：</b>偏差を全部たすと、必ず<b>0</b>になるよ。重い分と軽い分が、ちょうど釣り合うようになっているから。シーソーが真ん中でぴったり止まるのと同じイメージ。だから「バラつき」を偏差の合計では測れないんだ。
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 150">
+    <line x1="40" y1="115" x2="460" y2="115" stroke="#1E2A3A" stroke-width="2"/>
+    <line x1="250" y1="20" x2="250" y2="115" stroke="#D6484A" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="250" y="16" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="12" fill="#D6484A" font-weight="700">平均 50g</text>
+    <!-- brackets from cookie to mean -->
+    <g stroke="#2E8B57" stroke-width="2" fill="none">
+      <path d="M190,90 H250" marker-end="url(#arr)"/>
+      <path d="M310,90 H250" marker-end="url(#arr)"/>
+    </g>
+    <g stroke="#8B5A2B" stroke-width="2" fill="none">
+      <path d="M210,70 H250" marker-end="url(#arr)"/>
+      <path d="M290,70 H250" marker-end="url(#arr)"/>
+    </g>
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#8B5A2B"/>
+      </marker>
+    </defs>
+    <circle cx="190" cy="90" r="12" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    <circle cx="210" cy="70" r="12" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    <circle cx="250" cy="105" r="12" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    <circle cx="290" cy="70" r="12" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    <circle cx="310" cy="90" r="12" fill="#C68642" stroke="#4A2E19" stroke-width="2"/>
+    <g font-family="Space Mono" font-size="12" font-weight="700" text-anchor="middle">
+      <text x="190" y="130" fill="#2E8B57">-3</text>
+      <text x="210" y="55" fill="#8B5A2B">-2</text>
+      <text x="250" y="130" fill="#4B5A6B">0</text>
+      <text x="290" y="55" fill="#8B5A2B">+2</text>
+      <text x="310" y="130" fill="#2E8B57">+3</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ===================== 03 偏差平方和 ===================== -->
+<section class="step" id="s3">
+  <div class="step-head"><span class="step-num">03</span><span class="step-title-jp">偏差平方和</span></div>
+  <p class="step-title-kana">へんさへいほうわ — マイナスを消して合体させる</p>
+
+  <div class="card">
+    <p>偏差の合計はいつも0になって使えないので、先に<b>2乗</b>（同じ数をかける）してからたします。2乗するとマイナスも必ずプラスになります。</p>
+    <div class="formula">偏差平方和 = すべての「偏差 × 偏差」を合計</div>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>偏差を「正方形の1辺の長さ」だと思ってみよう。-2でも+2でも、正方形の面積はどちらも 2×2=4 で同じプラスの数になるよね。だから2乗すると、方向（重い/軽い）を気にせず「離れ具合」だけを比べられるんだ。
+  </div>
+
+  <table class="datatable">
+    <tr><th>偏差</th><td>-2</td><td>+2</td><td>0</td><td>-3</td><td>+3</td><td class="sum">合計</td></tr>
+    <tr><th>偏差²</th><td>4</td><td>4</td><td>0</td><td>9</td><td>9</td><td class="sum">26</td></tr>
+  </table>
+
+  <svg class="diagram" viewBox="0 0 500 130">
+    <!-- squares proportional to deviation^2, sit on baseline y=108, side = |d|*12 -->
+    <line x1="30" y1="108" x2="470" y2="108" stroke="#D7E3E6" stroke-width="2"/>
+    <g stroke="#4A2E19" stroke-width="2" fill="#F5A623" fill-opacity=".85">
+      <rect x="60"  y="84" width="24" height="24"/>
+      <rect x="150" y="84" width="24" height="24"/>
+      <rect x="238" y="104" width="4" height="4"/>
+      <rect x="322" y="72" width="36" height="36"/>
+      <rect x="412" y="72" width="36" height="36"/>
+    </g>
+    <g font-family="Space Mono" font-size="12" text-anchor="middle" fill="#1E2A3A">
+      <text x="72" y="122">4</text>
+      <text x="162" y="122">4</text>
+      <text x="240" y="122">0</text>
+      <text x="340" y="122">9</text>
+      <text x="430" y="122">9</text>
+    </g>
+    <g font-family="Space Mono" font-size="10" text-anchor="middle" fill="#4B5A6B">
+      <text x="72" y="26">(-2)²</text>
+      <text x="162" y="26">(+2)²</text>
+      <text x="240" y="26">0²</text>
+      <text x="340" y="26">(-3)²</text>
+      <text x="430" y="26">(+3)²</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ===================== 04 分散 ===================== -->
+<section class="step" id="s4">
+  <div class="step-head"><span class="step-num">04</span><span class="step-title-jp">分散</span></div>
+  <p class="step-title-kana">ぶんさん — 1枚あたりのバラつきの大きさ</p>
+
+  <div class="card">
+    <p>偏差平方和は「クッキー5枚ぶん合体させた面積」でした。これを枚数で割って、1枚あたりの平均的なバラつきにしたものが<b>分散</b>です。</p>
+    <div class="formula">
+      分散 = 偏差平方和 ÷ 個数
+      <small>26 ÷ 5 = 5.2</small>
+    </div>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>さっき作った5つの正方形の面積を全部合体させて、5等分する。1つあたりの面積が「分散」。数字が大きいほど、クッキーの重さがバラバラ（デコボコ）ということだよ。
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 130">
+    <text x="250" y="24" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="13" fill="#1E2A3A">26 ÷ 5枚 = 5.2（1枚あたりの面積）</text>
+    <rect x="205" y="40" width="60" height="60" fill="#F5A623" stroke="#4A2E19" stroke-width="2" opacity=".9"/>
+    <text x="235" y="76" text-anchor="middle" font-family="Space Mono" font-size="15" font-weight="700" fill="#1E2A3A">5.2</text>
+    <text x="235" y="118" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#4B5A6B">これが分散（面積のまま）</text>
+  </svg>
+</section>
+
+<!-- ===================== 05 標準偏差 ===================== -->
+<section class="step" id="s5">
+  <div class="step-head"><span class="step-num">05</span><span class="step-title-jp">標準偏差</span></div>
+  <p class="step-title-kana">ひょうじゅんへんさ — 面積を「長さ（g）」に戻す</p>
+
+  <div class="card">
+    <p>分散は2乗した「面積」の単位（g²）のままで、そのままだと重さとして比べにくいです。そこで<b>√（ルート）</b>をとって、元の「g」の単位に戻したものが<b>標準偏差</b>です。</p>
+    <div class="formula">
+      標準偏差 = √分散
+      <small>√5.2 ≈ 2.28g</small>
+    </div>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>正方形の面積が5.2m²のとき、1辺の長さは何mか計算するのが√（ルート）。分散も同じで、面積みたいになった数字を、もとの「g」という長さの感覚に戻してくれる魔法が√なんだ。標準偏差が大きいほど「みんなバラバラ」、小さいほど「みんな平均に近い」という意味になるよ。
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 140">
+    <rect x="60" y="30" width="60" height="60" fill="#F5A623" stroke="#4A2E19" stroke-width="2" opacity=".9"/>
+    <text x="90" y="66" text-anchor="middle" font-family="Space Mono" font-size="14" font-weight="700">5.2</text>
+    <text x="90" y="106" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#4B5A6B">分散(面積)</text>
+    <path d="M150,60 H210" stroke="#1E2A3A" stroke-width="2" marker-end="url(#arr2)"/>
+    <text x="180" y="50" text-anchor="middle" font-family="Space Mono" font-size="14" fill="#D6484A" font-weight="700">√</text>
+    <defs><marker id="arr2" markerWidth="9" markerHeight="9" refX="5" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#1E2A3A"/></marker></defs>
+    <line x1="230" y1="90" x2="311" y2="90" stroke="#1E2A3A" stroke-width="4" stroke-linecap="round"/>
+    <text x="270" y="76" text-anchor="middle" font-family="Space Mono" font-size="14" font-weight="700">2.28g</text>
+    <text x="270" y="112" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#4B5A6B">標準偏差(長さ・g)</text>
+  </svg>
+</section>
+
+<!-- ===================== 06 正規分布 ===================== -->
+<section class="step" id="s6">
+  <div class="step-head"><span class="step-num">06</span><span class="step-title-jp">正規分布</span></div>
+  <p class="step-title-kana">せいきぶんぷ — たくさん作ると、山の形になる</p>
+
+  <div class="card">
+    <p>クッキーを5枚ではなく1000枚焼くと、重さの分布は真ん中が高く、両端が低い「つりがね型」の山になることが多いです。これを<b>正規分布</b>と呼びます。平均に近いクッキーがいちばん多く、平均から離れるほど数が少なくなります。</p>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>クラス全員の背の高さを並べてグラフにすると、真ん中くらいの背の子が多くて、すごく高い子・すごく低い子は少ない山ができるよね。クッキーの重さも同じような形になりやすいんだ。
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 220">
+    <defs>
+      <linearGradient id="bell3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F5A623" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="#F5A623" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <line x1="30" y1="180" x2="470" y2="180" stroke="#1E2A3A" stroke-width="2"/>
+    <!-- bell curve path, approx gaussian, mean at x=250, sigma~45px -->
+    <path d="M30,178 C90,178 110,60 250,50 C390,60 410,178 470,178 Z" fill="url(#bell3)" stroke="none"/>
+    <path d="M30,178 C90,178 110,60 250,50 C390,60 410,178 470,178" fill="none" stroke="#8B5A2B" stroke-width="3"/>
+    <!-- sigma bands -->
+    <rect x="205" y="50" width="90" height="130" fill="#2E8B57" opacity=".18"/>
+    <rect x="160" y="50" width="45" height="130" fill="#F5A623" opacity=".18"/>
+    <rect x="295" y="50" width="45" height="130" fill="#F5A623" opacity=".18"/>
+    <rect x="115" y="50" width="45" height="130" fill="#D6484A" opacity=".14"/>
+    <rect x="340" y="50" width="45" height="130" fill="#D6484A" opacity=".14"/>
+    <line x1="250" y1="45" x2="250" y2="180" stroke="#D6484A" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <text x="250" y="36" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="12" fill="#D6484A" font-weight="700">平均</text>
+    <g font-family="Space Mono" font-size="11" text-anchor="middle" fill="#1E2A3A">
+      <text x="250" y="200">±1σ 約68%</text>
+      <text x="180" y="215" fill="#8B5A2B">±2σ 約95%</text>
+      <text x="320" y="215" fill="#8B5A2B">±2σ 約95%</text>
+    </g>
+    <text x="250" y="14" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#4B5A6B">1000枚のクッキーの重さの分布（イメージ）</text>
+  </svg>
+
+  <div class="kids-box">
+    <b>覚えておくと便利：</b>正規分布では、平均 ±1標準偏差の中に約<b>68%</b>、±2標準偏差の中に約<b>95%</b>、±3標準偏差の中に約<b>99.7%</b>のクッキーが入ります。これを「68-95-99.7のルール」と呼びます。
+  </div>
+</section>
+
+<!-- ===================== 07 工程能力指数 ===================== -->
+<section class="step" id="s7">
+  <div class="step-head"><span class="step-num">07</span><span class="step-title-jp">工程能力指数</span></div>
+  <p class="step-title-kana">こうていのうりょくしすう — 規格に、ちゃんと収まっているか</p>
+
+  <div class="card">
+    <p>工場ではクッキーの重さに「規格」（決まり）があります。例えば「45g〜55gの間じゃないと不合格」というルールです。この規格の幅に対して、クッキーのバラつき（標準偏差）がどれくらい余裕をもって収まっているかを数値化したものが<b>工程能力指数（Cp・Cpk）</b>です。</p>
+    <div class="formula">
+      Cp = (規格上限 − 規格下限) ÷ (6 × 標準偏差)
+      <small>規格の幅 ÷ クッキーが実際に散らばる幅（±3σ）</small>
+    </div>
+    <div class="formula">
+      Cpk = min( (規格上限−平均)÷3σ , (平均−規格下限)÷3σ )
+      <small>Cpは幅だけ、Cpkは「真ん中からズレていないか」も見る</small>
+    </div>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>規格を「門（ゲート）」だと思ってみよう。クッキーの重さの山（正規分布）が、門よりずっと細ければ余裕で通れる＝合格が多い。山が門より広かったり、門の真ん中からズレていたら、はみ出すクッキー＝不合格が増えてしまう。Cpは「門の広さに対して山が細いか」、Cpkは「山が門のど真ん中にあるか」まで教えてくれる数字だよ。
+  </div>
+
+  <div class="kids-box" style="background:#EAF6EF;border-color:#2E8B57;">
+    <b>目安：</b> Cp・Cpk が <span class="mono" style="font-weight:700;">1.33以上</span>なら「十分安定」、<span class="mono" style="font-weight:700;">1.00未満</span>なら「規格からはみ出しやすい・要改善」とされることが多いです（業界や基準により異なります）。
+  </div>
+
+  <div class="lab">
+    <h4 style="margin:0 0 4px;font-family:'M PLUS Rounded 1c';font-size:15px;color:var(--cookie-dark);">実験してみよう：バラつきとズレを動かすとCp/Cpkはどう変わる？</h4>
+    <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-soft);">規格：下限45g／上限55g（固定）。スライダーで標準偏差（バラつき）と平均のズレを変えてみよう。</p>
+    <svg id="bellLab" class="diagram" viewBox="0 0 500 200"></svg>
+    <div class="lab-controls">
+      <div class="lab-row">
+        <label for="sigmaRange">標準偏差 σ（バラつき）</label>
+        <input type="range" id="sigmaRange" min="0.6" max="3.0" step="0.05" value="1.5">
+        <output id="sigmaOut" class="mono">1.50g</output>
+      </div>
+      <div class="lab-row">
+        <label for="shiftRange">平均のズレ（中心から）</label>
+        <input type="range" id="shiftRange" min="-4" max="4" step="0.1" value="0">
+        <output id="shiftOut" class="mono">0.0g</output>
+      </div>
+    </div>
+    <div class="lab-result">
+      <div class="metric"><div class="k">平均</div><div class="v" id="meanVal">50.0g</div></div>
+      <div class="metric"><div class="k">Cp</div><div class="v" id="cpVal">—</div></div>
+      <div class="metric"><div class="k">Cpk</div><div class="v" id="cpkVal">—</div></div>
+      <div class="metric"><div class="k">判定</div><div class="v" id="judgeVal">—</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===================== まとめ ===================== -->
+<section class="step" id="matome">
+  <div class="step-head"><span class="step-num">📎</span><span class="step-title-jp">まとめカード</span></div>
+  <p class="step-title-kana">この順番で、バラつきを表す数字ができていく</p>
+  <div class="summary-grid">
+    <div class="card"><h4>平均値</h4><p>合計 ÷ 個数。全体を「ならした」代表値。</p></div>
+    <div class="card"><h4>偏差</h4><p>値 − 平均。合計すると必ず0になる。</p></div>
+    <div class="card"><h4>偏差平方和</h4><p>偏差を2乗して合計。マイナスを消す。</p></div>
+    <div class="card"><h4>分散</h4><p>偏差平方和 ÷ 個数。1つあたりのバラつき（面積）。</p></div>
+    <div class="card"><h4>標準偏差</h4><p>√分散。元の単位（g）に戻したバラつき。</p></div>
+    <div class="card"><h4>正規分布</h4><p>平均を中心にしたつりがね型。68-95-99.7のルール。</p></div>
+    <div class="card" style="grid-column:1/-1;"><h4>工程能力指数（Cp・Cpk）</h4><p>規格の幅と、実際のバラつき・中心のズレを比べて、工程が安定しているかを数値化する。</p></div>
+  </div>
+</section>
+
+<footer>
+  クッキー工場で学ぶ統計勉強会資料 ／ 平均値から工程能力指数まで
+</footer>
+
+<script>
+(function(){
+  const svg = document.getElementById('bellLab');
+  const NS = 'http://www.w3.org/2000/svg';
+  const LSL = 45, USL = 55, TARGET = 50;
+  // fixed plotting scale: x-range 30..470 maps to g-range 38..62
+  const gToX = g => 30 + (g - 38) * (440/24);
+
+  function el(tag, attrs){
+    const e = document.createElementNS(NS, tag);
+    for(const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function render(sigma, shift){
+    svg.innerHTML = '';
+    const mean = TARGET + shift;
+    const baseY = 175, topMargin = 30;
+    const peakH = 130;
+
+    // grid axis
+    svg.appendChild(el('line', {x1:20,y1:baseY,x2:480,y2:baseY,stroke:'#1E2A3A','stroke-width':2}));
+
+    // spec fences
+    [ [LSL,'#D6484A','規格下限 45g'], [USL,'#D6484A','規格上限 55g'] ].forEach(([g,color,label])=>{
+      const x = gToX(g);
+      svg.appendChild(el('line',{x1:x,y1:topMargin,x2:x,y2:baseY,stroke:color,'stroke-width':3}));
+      const t = el('text',{x:x,y:topMargin-8,'text-anchor':'middle','font-family':'Space Mono','font-size':11,fill:color,'font-weight':700});
+      t.textContent = label;
+      svg.appendChild(t);
+    });
+
+    // bell curve via sampled gaussian path
+    const sigmaPx = sigma * (440/24);
+    let d = '';
+    const pts = [];
+    for(let g=34; g<=66; g+=0.5){
+      const x = gToX(g);
+      const z = (g-mean)/sigma;
+      const y = baseY - peakH*Math.exp(-0.5*z*z);
+      pts.push([x,y]);
+    }
+    d = 'M'+pts.map(p=>p.join(',')).join(' L');
+    const areaD = d + ` L${pts[pts.length-1][0]},${baseY} L${pts[0][0]},${baseY} Z`;
+    svg.appendChild(el('path',{d:areaD, fill:'#F5A623', opacity:.22}));
+    svg.appendChild(el('path',{d:d, fill:'none', stroke:'#8B5A2B','stroke-width':3}));
+
+    // mean line
+    const mx = gToX(mean);
+    svg.appendChild(el('line',{x1:mx,y1:topMargin,x2:mx,y2:baseY,stroke:'#2E8B57','stroke-width':2,'stroke-dasharray':'4 4'}));
+    const mt = el('text',{x:mx,y:topMargin+12,'text-anchor':'middle','font-family':'M PLUS Rounded 1c','font-size':11,fill:'#2E8B57','font-weight':700});
+    mt.textContent = '平均';
+    svg.appendChild(mt);
+
+    // axis ticks
+    [40,45,50,55,60].forEach(g=>{
+      const x = gToX(g);
+      svg.appendChild(el('line',{x1:x,y1:baseY,x2:x,y2:baseY+5,stroke:'#1E2A3A','stroke-width':1.5}));
+      const t = el('text',{x:x,y:baseY+18,'text-anchor':'middle','font-family':'Space Mono','font-size':10,fill:'#4B5A6B'});
+      t.textContent = g;
+      svg.appendChild(t);
+    });
+  }
+
+  function calc(){
+    const sigma = parseFloat(document.getElementById('sigmaRange').value);
+    const shift = parseFloat(document.getElementById('shiftRange').value);
+    const mean = TARGET + shift;
+    document.getElementById('sigmaOut').textContent = sigma.toFixed(2)+'g';
+    document.getElementById('shiftOut').textContent = (shift>=0?'+':'')+shift.toFixed(1)+'g';
+    document.getElementById('meanVal').textContent = mean.toFixed(1)+'g';
+
+    const cp = (USL-LSL)/(6*sigma);
+    const cpu = (USL-mean)/(3*sigma);
+    const cpl = (mean-LSL)/(3*sigma);
+    const cpk = Math.min(cpu,cpl);
+
+    document.getElementById('cpVal').textContent = cp.toFixed(2);
+    document.getElementById('cpkVal').textContent = cpk.toFixed(2);
+
+    const judgeEl = document.getElementById('judgeVal');
+    if(cpk >= 1.33){ judgeEl.textContent='◎ 安定'; judgeEl.style.color='#2E8B57'; }
+    else if(cpk >= 1.00){ judgeEl.textContent='○ 注意'; judgeEl.style.color='#F5A623'; }
+    else { judgeEl.textContent='× 要改善'; judgeEl.style.color='#D6484A'; }
+
+    render(sigma, shift);
+  }
+
+  document.getElementById('sigmaRange').addEventListener('input', calc);
+  document.getElementById('shiftRange').addEventListener('input', calc);
+  calc();
+})();
+</script>
+
+</body>
+</html>
