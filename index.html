@@ -410,6 +410,28 @@
     <text x="235" y="76" text-anchor="middle" font-family="Space Mono" font-size="15" font-weight="700" fill="#1E2A3A">5.2</text>
     <text x="235" y="118" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#4B5A6B">これが分散（面積のまま）</text>
   </svg>
+
+  <div class="card">
+    <h4>ちょっと発展：不偏分散（ふへんぶんさん）</h4>
+    <p>工場に本当は10,000枚のクッキーがあって、そこから<b>5枚だけ抜き取って</b>調べたとします。全部は測れないので、抜き取った5枚から「工場全体のバラつき」を<b>推測</b>したいときに使うのが<b>不偏分散</b>です。個数で割る代わりに、<b>個数−1</b>で割ります。</p>
+    <div class="formula">
+      不偏分散 = 偏差平方和 ÷ (個数 − 1)
+      <small>26 ÷ (5−1) = 26 ÷ 4 = 6.5</small>
+    </div>
+    <table class="datatable">
+      <tr><th></th><th>割る数</th><th>26 ÷ ？</th><th>使うとき</th></tr>
+      <tr><td>分散（母分散）</td><td class="mono">5（個数のまま）</td><td class="mono">5.2</td><td>手元のデータが「全部」のとき</td></tr>
+      <tr><td>不偏分散</td><td class="mono">4（個数−1）</td><td class="mono">6.5</td><td>手元のデータは「一部」で、全体を推測したいとき</td></tr>
+    </table>
+  </div>
+
+  <div class="kids-box">
+    <b>小学生むけの説明：</b>5枚だけ選ぶとき、たまたま平均に近いクッキーばかり選んでしまいがちで、選んだ5枚だけで計算するとバラつきを少し「控えめ」に見積もってしまうクセがあります。そこで、割る数を1つ減らす（5ではなく4で割る）ことで、控えめすぎた分をちょっとだけ大きく直してあげるのです。これが「不偏（かたよりが無い）」という名前の意味です。
+  </div>
+
+  <div class="kids-box" style="background:#EAF6EF;border-color:#2E8B57;">
+    <b>使い分けのコツ：</b>工場の全クッキーを測った（全数調査）→<b>分散</b>。抜き取り検査のように一部だけ測って全体を推測したい（標本調査）→<b>不偏分散</b>。品質管理や統計ソフトの計算では、ふつう不偏分散が使われます。
+  </div>
 </section>
 
 <!-- ===================== 05 標準偏差 ===================== -->
@@ -440,6 +462,10 @@
     <text x="270" y="76" text-anchor="middle" font-family="Space Mono" font-size="14" font-weight="700">2.28g</text>
     <text x="270" y="112" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#4B5A6B">標準偏差(長さ・g)</text>
   </svg>
+
+  <div class="kids-box">
+    <b>不偏分散のときも同じ：</b>もし前の章の<b>不偏分散(6.5)</b>を使うなら、標準偏差は √6.5 ≈ <b>2.55g</b>になります。抜き取り検査で工程のバラつきを推測するとき（このあと出てくる工程能力指数もそうです）は、こちらの「不偏分散から求めた標準偏差」がよく使われます。
+  </div>
 </section>
 
 <!-- ===================== 06 正規分布 ===================== -->
@@ -455,31 +481,35 @@
     <b>小学生むけの説明：</b>クラス全員の背の高さを並べてグラフにすると、真ん中くらいの背の子が多くて、すごく高い子・すごく低い子は少ない山ができるよね。クッキーの重さも同じような形になりやすいんだ。
   </div>
 
-  <svg class="diagram" viewBox="0 0 500 220">
-    <defs>
-      <linearGradient id="bell3" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F5A623" stop-opacity=".18"/>
-        <stop offset="100%" stop-color="#F5A623" stop-opacity=".18"/>
-      </linearGradient>
-    </defs>
-    <line x1="30" y1="180" x2="470" y2="180" stroke="#1E2A3A" stroke-width="2"/>
-    <!-- bell curve path, approx gaussian, mean at x=250, sigma~45px -->
-    <path d="M30,178 C90,178 110,60 250,50 C390,60 410,178 470,178 Z" fill="url(#bell3)" stroke="none"/>
-    <path d="M30,178 C90,178 110,60 250,50 C390,60 410,178 470,178" fill="none" stroke="#8B5A2B" stroke-width="3"/>
-    <!-- sigma bands -->
-    <rect x="205" y="50" width="90" height="130" fill="#2E8B57" opacity=".18"/>
-    <rect x="160" y="50" width="45" height="130" fill="#F5A623" opacity=".18"/>
-    <rect x="295" y="50" width="45" height="130" fill="#F5A623" opacity=".18"/>
-    <rect x="115" y="50" width="45" height="130" fill="#D6484A" opacity=".14"/>
-    <rect x="340" y="50" width="45" height="130" fill="#D6484A" opacity=".14"/>
-    <line x1="250" y1="45" x2="250" y2="180" stroke="#D6484A" stroke-dasharray="4 4" stroke-width="1.5"/>
-    <text x="250" y="36" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="12" fill="#D6484A" font-weight="700">平均</text>
-    <g font-family="Space Mono" font-size="11" text-anchor="middle" fill="#1E2A3A">
-      <text x="250" y="200">±1σ 約68%</text>
-      <text x="180" y="215" fill="#8B5A2B">±2σ 約95%</text>
-      <text x="320" y="215" fill="#8B5A2B">±2σ 約95%</text>
+  <svg class="diagram" viewBox="0 0 500 225">
+    <text x="250" y="14" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#4B5A6B">1000枚のクッキーの重さの分布（正規分布のグラフ）</text>
+
+    <!-- ±3σ band -->
+    <path d="M100,180 L100,178.56 L102.5,178.32 L105.0,178.06 L107.5,177.76 L110.0,177.42 L112.5,177.04 L115.0,176.6 L117.5,176.12 L120.0,175.57 L122.5,174.97 L125.0,174.29 L127.5,173.54 L130.0,172.7 L132.5,171.78 L135.0,170.77 L137.5,169.66 L140.0,168.44 L142.5,167.11 L145.0,165.67 L147.5,164.1 L150.0,162.41 L152.5,160.58 L155.0,158.62 L157.5,156.52 L160.0,154.27 L162.5,151.89 L165.0,149.35 L167.5,146.68 L170.0,143.86 L172.5,140.89 L175.0,137.8 L177.5,134.56 L180.0,131.21 L182.5,127.74 L185.0,124.16 L187.5,120.48 L190.0,116.72 L192.5,112.89 L195.0,109.01 L197.5,105.09 L200.0,101.15 L202.5,97.21 L205.0,93.29 L207.5,89.42 L210.0,85.6 L212.5,81.87 L215.0,78.25 L217.5,74.76 L220.0,71.41 L222.5,68.25 L225.0,65.28 L227.5,62.52 L230.0,59.99 L232.5,57.72 L235.0,55.72 L237.5,54.0 L240.0,52.57 L242.5,51.45 L245.0,50.65 L247.5,50.16 L250.0,50.0 L252.5,50.16 L255.0,50.65 L257.5,51.45 L260.0,52.57 L262.5,54.0 L265.0,55.72 L267.5,57.72 L270.0,59.99 L272.5,62.52 L275.0,65.28 L277.5,68.25 L280.0,71.41 L282.5,74.76 L285.0,78.25 L287.5,81.87 L290.0,85.6 L292.5,89.42 L295.0,93.29 L297.5,97.21 L300.0,101.15 L302.5,105.09 L305.0,109.01 L307.5,112.89 L310.0,116.72 L312.5,120.48 L315.0,124.16 L317.5,127.74 L320.0,131.21 L322.5,134.56 L325.0,137.8 L327.5,140.89 L330.0,143.86 L332.5,146.68 L335.0,149.35 L337.5,151.89 L340.0,154.27 L342.5,156.52 L345.0,158.62 L347.5,160.58 L350.0,162.41 L352.5,164.1 L355.0,165.67 L357.5,167.11 L360.0,168.44 L362.5,169.66 L365.0,170.77 L367.5,171.78 L370.0,172.7 L372.5,173.54 L375.0,174.29 L377.5,174.97 L380.0,175.57 L382.5,176.12 L385.0,176.6 L387.5,177.04 L390.0,177.42 L392.5,177.76 L395.0,178.06 L397.5,178.32 L400.0,178.56 L400,180 Z" fill="#D6484A" opacity=".16" stroke="none"/>
+    <!-- ±2σ band -->
+    <path d="M150,180 L150,162.41 L152.5,160.58 L155.0,158.62 L157.5,156.52 L160.0,154.27 L162.5,151.89 L165.0,149.35 L167.5,146.68 L170.0,143.86 L172.5,140.89 L175.0,137.8 L177.5,134.56 L180.0,131.21 L182.5,127.74 L185.0,124.16 L187.5,120.48 L190.0,116.72 L192.5,112.89 L195.0,109.01 L197.5,105.09 L200.0,101.15 L202.5,97.21 L205.0,93.29 L207.5,89.42 L210.0,85.6 L212.5,81.87 L215.0,78.25 L217.5,74.76 L220.0,71.41 L222.5,68.25 L225.0,65.28 L227.5,62.52 L230.0,59.99 L232.5,57.72 L235.0,55.72 L237.5,54.0 L240.0,52.57 L242.5,51.45 L245.0,50.65 L247.5,50.16 L250.0,50.0 L252.5,50.16 L255.0,50.65 L257.5,51.45 L260.0,52.57 L262.5,54.0 L265.0,55.72 L267.5,57.72 L270.0,59.99 L272.5,62.52 L275.0,65.28 L277.5,68.25 L280.0,71.41 L282.5,74.76 L285.0,78.25 L287.5,81.87 L290.0,85.6 L292.5,89.42 L295.0,93.29 L297.5,97.21 L300.0,101.15 L302.5,105.09 L305.0,109.01 L307.5,112.89 L310.0,116.72 L312.5,120.48 L315.0,124.16 L317.5,127.74 L320.0,131.21 L322.5,134.56 L325.0,137.8 L327.5,140.89 L330.0,143.86 L332.5,146.68 L335.0,149.35 L337.5,151.89 L340.0,154.27 L342.5,156.52 L345.0,158.62 L347.5,160.58 L350.0,162.41 L350,180 Z" fill="#F5A623" opacity=".28" stroke="none"/>
+    <!-- ±1σ band -->
+    <path d="M200,180 L200,101.15 L202.5,97.21 L205.0,93.29 L207.5,89.42 L210.0,85.6 L212.5,81.87 L215.0,78.25 L217.5,74.76 L220.0,71.41 L222.5,68.25 L225.0,65.28 L227.5,62.52 L230.0,59.99 L232.5,57.72 L235.0,55.72 L237.5,54.0 L240.0,52.57 L242.5,51.45 L245.0,50.65 L247.5,50.16 L250.0,50.0 L252.5,50.16 L255.0,50.65 L257.5,51.45 L260.0,52.57 L262.5,54.0 L265.0,55.72 L267.5,57.72 L270.0,59.99 L272.5,62.52 L275.0,65.28 L277.5,68.25 L280.0,71.41 L282.5,74.76 L285.0,78.25 L287.5,81.87 L290.0,85.6 L292.5,89.42 L295.0,93.29 L297.5,97.21 L300.0,101.15 L300,180 Z" fill="#2E8B57" opacity=".32" stroke="none"/>
+
+    <!-- actual gaussian curve outline -->
+    <path d="M75.0,179.72 L77.5,179.66 L80.0,179.6 L82.5,179.52 L85.0,179.44 L87.5,179.34 L90.0,179.22 L92.5,179.09 L95.0,178.94 L97.5,178.76 L100.0,178.56 L102.5,178.32 L105.0,178.06 L107.5,177.76 L110.0,177.42 L112.5,177.04 L115.0,176.6 L117.5,176.12 L120.0,175.57 L122.5,174.97 L125.0,174.29 L127.5,173.54 L130.0,172.7 L132.5,171.78 L135.0,170.77 L137.5,169.66 L140.0,168.44 L142.5,167.11 L145.0,165.67 L147.5,164.1 L150.0,162.41 L152.5,160.58 L155.0,158.62 L157.5,156.52 L160.0,154.27 L162.5,151.89 L165.0,149.35 L167.5,146.68 L170.0,143.86 L172.5,140.89 L175.0,137.8 L177.5,134.56 L180.0,131.21 L182.5,127.74 L185.0,124.16 L187.5,120.48 L190.0,116.72 L192.5,112.89 L195.0,109.01 L197.5,105.09 L200.0,101.15 L202.5,97.21 L205.0,93.29 L207.5,89.42 L210.0,85.6 L212.5,81.87 L215.0,78.25 L217.5,74.76 L220.0,71.41 L222.5,68.25 L225.0,65.28 L227.5,62.52 L230.0,59.99 L232.5,57.72 L235.0,55.72 L237.5,54.0 L240.0,52.57 L242.5,51.45 L245.0,50.65 L247.5,50.16 L250.0,50.0 L252.5,50.16 L255.0,50.65 L257.5,51.45 L260.0,52.57 L262.5,54.0 L265.0,55.72 L267.5,57.72 L270.0,59.99 L272.5,62.52 L275.0,65.28 L277.5,68.25 L280.0,71.41 L282.5,74.76 L285.0,78.25 L287.5,81.87 L290.0,85.6 L292.5,89.42 L295.0,93.29 L297.5,97.21 L300.0,101.15 L302.5,105.09 L305.0,109.01 L307.5,112.89 L310.0,116.72 L312.5,120.48 L315.0,124.16 L317.5,127.74 L320.0,131.21 L322.5,134.56 L325.0,137.8 L327.5,140.89 L330.0,143.86 L332.5,146.68 L335.0,149.35 L337.5,151.89 L340.0,154.27 L342.5,156.52 L345.0,158.62 L347.5,160.58 L350.0,162.41 L352.5,164.1 L355.0,165.67 L357.5,167.11 L360.0,168.44 L362.5,169.66 L365.0,170.77 L367.5,171.78 L370.0,172.7 L372.5,173.54 L375.0,174.29 L377.5,174.97 L380.0,175.57 L382.5,176.12 L385.0,176.6 L387.5,177.04 L390.0,177.42 L392.5,177.76 L395.0,178.06 L397.5,178.32 L400.0,178.56 L402.5,178.76 L405.0,178.94 L407.5,179.09 L410.0,179.22 L412.5,179.34 L415.0,179.44 L417.5,179.52 L420.0,179.6 L422.5,179.66 L425.0,179.72" fill="none" stroke="#8B5A2B" stroke-width="2.5"/>
+
+    <line x1="60" y1="180" x2="440" y2="180" stroke="#1E2A3A" stroke-width="2"/>
+    <line x1="250" y1="46" x2="250" y2="180" stroke="#D6484A" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <text x="250" y="38" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="12" fill="#D6484A" font-weight="700">平均</text>
+
+    <g font-family="Space Mono" font-size="10" text-anchor="middle" fill="#4B5A6B">
+      <line x1="100" y1="180" x2="100" y2="185" stroke="#1E2A3A"/><text x="100" y="197">-3σ</text>
+      <line x1="150" y1="180" x2="150" y2="185" stroke="#1E2A3A"/><text x="150" y="197">-2σ</text>
+      <line x1="200" y1="180" x2="200" y2="185" stroke="#1E2A3A"/><text x="200" y="197">-1σ</text>
+      <line x1="300" y1="180" x2="300" y2="185" stroke="#1E2A3A"/><text x="300" y="197">+1σ</text>
+      <line x1="350" y1="180" x2="350" y2="185" stroke="#1E2A3A"/><text x="350" y="197">+2σ</text>
+      <line x1="400" y1="180" x2="400" y2="185" stroke="#1E2A3A"/><text x="400" y="197">+3σ</text>
     </g>
-    <text x="250" y="14" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="12" fill="#4B5A6B">1000枚のクッキーの重さの分布（イメージ）</text>
+    <g font-family="Space Mono" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="250" y="213" fill="#2E8B57">±1σ の中に 約68%</text>
+      <text x="250" y="228" fill="#8B5A2B">±2σ の中に 約95%／±3σ の中に 約99.7%</text>
+    </g>
   </svg>
 
   <div class="kids-box">
@@ -494,22 +524,73 @@
 
   <div class="card">
     <p>工場ではクッキーの重さに「規格」（決まり）があります。例えば「45g〜55gの間じゃないと不合格」というルールです。この規格の幅に対して、クッキーのバラつき（標準偏差）がどれくらい余裕をもって収まっているかを数値化したものが<b>工程能力指数（Cp・Cpk）</b>です。</p>
-    <div class="formula">
-      Cp = (規格上限 − 規格下限) ÷ (6 × 標準偏差)
-      <small>規格の幅 ÷ クッキーが実際に散らばる幅（±3σ）</small>
-    </div>
-    <div class="formula">
-      Cpk = min( (規格上限−平均)÷3σ , (平均−規格下限)÷3σ )
-      <small>Cpは幅だけ、Cpkは「真ん中からズレていないか」も見る</small>
-    </div>
   </div>
 
   <div class="kids-box">
     <b>小学生むけの説明：</b>規格を「門（ゲート）」だと思ってみよう。クッキーの重さの山（正規分布）が、門よりずっと細ければ余裕で通れる＝合格が多い。山が門より広かったり、門の真ん中からズレていたら、はみ出すクッキー＝不合格が増えてしまう。Cpは「門の広さに対して山が細いか」、Cpkは「山が門のど真ん中にあるか」まで教えてくれる数字だよ。
   </div>
 
-  <div class="kids-box" style="background:#EAF6EF;border-color:#2E8B57;">
-    <b>目安：</b> Cp・Cpk が <span class="mono" style="font-weight:700;">1.33以上</span>なら「十分安定」、<span class="mono" style="font-weight:700;">1.00未満</span>なら「規格からはみ出しやすい・要改善」とされることが多いです（業界や基準により異なります）。
+  <div class="card">
+    <h4>Cpの作り方（3ステップ）</h4>
+    <p>例として、規格が45g〜55g、標準偏差σ=1.5gのときで計算してみます。</p>
+    <div class="formula">
+      ① 規格の幅 = 規格上限 − 規格下限
+      <small>55g − 45g = 10g（門の広さ）</small>
+    </div>
+    <div class="formula">
+      ② 実際の広がり = 6 × σ
+      <small>6 × 1.5g = 9g（正規分布は平均から±3σの範囲にほぼ全部＝99.7%が収まる。だから片側3σ×両側で6σ＝「クッキーの山の実際の幅」)</small>
+    </div>
+    <div class="formula">
+      ③ Cp = ① ÷ ②
+      <small>10g ÷ 9g ≈ 1.11（門の広さは、山の広さの1.11倍）</small>
+    </div>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 500 150">
+    <line x1="60" y1="90" x2="440" y2="90" stroke="#1E2A3A" stroke-width="2"/>
+    <line x1="100" y1="60" x2="100" y2="120" stroke="#D6484A" stroke-width="3"/>
+    <line x1="400" y1="60" x2="400" y2="120" stroke="#D6484A" stroke-width="3"/>
+    <line x1="250" y1="70" x2="250" y2="120" stroke="#2E8B57" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="100" y="50" text-anchor="middle" font-family="Space Mono" font-size="12" fill="#D6484A" font-weight="700">LSL 45g</text>
+    <text x="400" y="50" text-anchor="middle" font-family="Space Mono" font-size="12" fill="#D6484A" font-weight="700">USL 55g</text>
+    <text x="250" y="135" text-anchor="middle" font-family="M PLUS Rounded 1c" font-size="12" fill="#2E8B57" font-weight="700">平均 50g</text>
+    <!-- span bracket: spec width -->
+    <path d="M100,68 H400" stroke="#1E2A3A" stroke-width="1.5" fill="none" marker-start="url(#capL)" marker-end="url(#capR)"/>
+    <text x="250" y="62" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#1E2A3A">規格の幅 10g</text>
+    <defs>
+      <marker id="capL" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5,1 V9" stroke="#1E2A3A" stroke-width="1.5"/></marker>
+      <marker id="capR" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5,1 V9" stroke="#1E2A3A" stroke-width="1.5"/></marker>
+    </defs>
+    <!-- lower bracket: 6 sigma actual spread -->
+    <path d="M130,110 H370" stroke="#8B5A2B" stroke-width="1.5" fill="none" marker-start="url(#capL)" marker-end="url(#capR)"/>
+    <text x="250" y="106" text-anchor="middle" font-family="Zen Kaku Gothic New" font-size="11" fill="#8B5A2B">実際の広がり 6σ = 9g（=±3σ）</text>
+  </svg>
+
+  <div class="card">
+    <h4>Cpkの作り方 — 「真ん中からのズレ」も見る</h4>
+    <p>Cpは規格の幅と山の幅を比べるだけで、山が規格のどちらかに寄っていても気づけません。そこで平均から上下それぞれの規格までの「ゆとり」を別々に計算し、<b>狭い方（厳しい方）</b>を採用するのがCpkです。</p>
+    <div class="formula">
+      上側のゆとり = (規格上限 − 平均) ÷ 3σ　／　下側のゆとり = (平均 − 規格下限) ÷ 3σ
+      <small>例：平均が51gにズレた場合 → 上側 (55-51)÷4.5=0.89／下側 (51-45)÷4.5=1.33</small>
+    </div>
+    <div class="formula">
+      Cpk = 上側のゆとりと下側のゆとりのうち、小さい方（厳しい方）
+      <small>min(0.89, 1.33) = 0.89 ← 寄っている側に合わせて厳しく評価される</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>判定の基準（目安）</h4>
+    <p>Cp・Cpkの値は、次のように読むのが一般的です（現場や規格により多少異なります）。</p>
+    <table class="datatable">
+      <tr><th>Cp・Cpkの値</th><th>判定</th><th>意味</th></tr>
+      <tr><td class="mono">1.67 以上</td><td>◎◎ 十分すぎる</td><td>安定しすぎ。過剰品質でコスト増の可能性も</td></tr>
+      <tr><td class="mono">1.33〜1.67</td><td>◎ 十分</td><td>工程は安定。このまま維持でOK</td></tr>
+      <tr><td class="mono">1.00〜1.33</td><td>○ まずまず</td><td>余裕が少ない。管理を強化した方がよい</td></tr>
+      <tr><td class="mono">0.67〜1.00</td><td>△ 不足</td><td>不良品が出やすい。工程の改善が必要</td></tr>
+      <tr><td class="mono">0.67 未満</td><td>× 非常に不足</td><td>すぐに工程の見直しが必要</td></tr>
+    </table>
   </div>
 
   <div class="lab">
@@ -546,7 +627,7 @@
     <div class="card"><h4>平均値</h4><p>合計 ÷ 個数。全体を「ならした」代表値。</p></div>
     <div class="card"><h4>偏差</h4><p>値 − 平均。合計すると必ず0になる。</p></div>
     <div class="card"><h4>偏差平方和</h4><p>偏差を2乗して合計。マイナスを消す。</p></div>
-    <div class="card"><h4>分散</h4><p>偏差平方和 ÷ 個数。1つあたりのバラつき（面積）。</p></div>
+    <div class="card"><h4>分散・不偏分散</h4><p>偏差平方和 ÷ 個数＝分散（全数のとき）。÷（個数−1）＝不偏分散（一部から全体を推測するとき）。</p></div>
     <div class="card"><h4>標準偏差</h4><p>√分散。元の単位（g）に戻したバラつき。</p></div>
     <div class="card"><h4>正規分布</h4><p>平均を中心にしたつりがね型。68-95-99.7のルール。</p></div>
     <div class="card" style="grid-column:1/-1;"><h4>工程能力指数（Cp・Cpk）</h4><p>規格の幅と、実際のバラつき・中心のズレを比べて、工程が安定しているかを数値化する。</p></div>
@@ -638,9 +719,11 @@
     document.getElementById('cpkVal').textContent = cpk.toFixed(2);
 
     const judgeEl = document.getElementById('judgeVal');
-    if(cpk >= 1.33){ judgeEl.textContent='◎ 安定'; judgeEl.style.color='#2E8B57'; }
-    else if(cpk >= 1.00){ judgeEl.textContent='○ 注意'; judgeEl.style.color='#F5A623'; }
-    else { judgeEl.textContent='× 要改善'; judgeEl.style.color='#D6484A'; }
+    if(cpk >= 1.67){ judgeEl.textContent='◎◎ 十分すぎる'; judgeEl.style.color='#2E8B57'; }
+    else if(cpk >= 1.33){ judgeEl.textContent='◎ 十分'; judgeEl.style.color='#2E8B57'; }
+    else if(cpk >= 1.00){ judgeEl.textContent='○ まずまず'; judgeEl.style.color='#F5A623'; }
+    else if(cpk >= 0.67){ judgeEl.textContent='△ 不足'; judgeEl.style.color='#D97757'; }
+    else { judgeEl.textContent='× 非常に不足'; judgeEl.style.color='#D6484A'; }
 
     render(sigma, shift);
   }
